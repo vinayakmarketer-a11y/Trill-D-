@@ -1,0 +1,6 @@
+{
+  "name": "TR1ILD – Malayalam Streetwear E-Commerce",
+  "description": "TR1ILD (Trill D) — Malayalam culture meets modern unisex streetwear. Heavyweight 180–220 GSM cotton drops, custom Malayalam Name Tees, and verified student offers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

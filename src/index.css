@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-espresso: #1F0E06;
+    --color-lime: #C6E385;
+    --color-beige: #E8DCCB;
+    --color-white: #FFFFFF;
+    --color-canvas: #FAF7F2;
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif;
+    scroll-behavior: smooth;
+    color: #1F0E06;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", "Noto Sans Malayalam", system-ui, sans-serif;
+  }
+
+  .font-malayalam {
+    font-family: "Noto Sans Malayalam", "Outfit", sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a {
+    transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 24px rgba(31, 14, 6, 0.2);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 12px 30px rgba(31, 14, 6, 0.28);
+  }
+}
+
+.animate-whatsapp-float {
+  animation: pulseSoft 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
