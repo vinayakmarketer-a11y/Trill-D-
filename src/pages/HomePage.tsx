@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { EDITORIAL_EASE, RevealSection, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { TRENDING_THICKNESS_TIERS } from '../constants/fabric';
+import { resolveAssetUrl } from '../constants/assets';
 
 export const HomePage: React.FC = () => {
   const { products, collections, banners, reviews, navigate, notify } = useStore();
@@ -50,22 +51,22 @@ export const HomePage: React.FC = () => {
 
   const igGallery = [
     {
-      img: '/src/assets/images/tee_urakkam_black_1795897084681.jpg',
+      img: resolveAssetUrl('/src/assets/images/tee_urakkam_black_1795897084681.jpg'),
       caption: 'ഉറക്കം · Matte Black 220 GSM',
       handle: '@arjun.kzm',
     },
     {
-      img: '/src/assets/images/tee_full_vibe_sage_1795897085629.jpg',
+      img: resolveAssetUrl('/src/assets/images/tee_full_vibe_sage_1795897085629.jpg'),
       caption: 'ഫുൾ വൈബ് · Washed Sage Fit',
       handle: '@devika_menon',
     },
     {
-      img: '/src/assets/images/tee_njan_nee_duo_1795897085591.jpg',
+      img: resolveAssetUrl('/src/assets/images/tee_njan_nee_duo_1795897085591.jpg'),
       caption: 'ഞാൻ & നീ · Coastal Duo Pack',
       handle: '@kochi.street',
     },
     {
-      img: '/src/assets/images/tee_kayal_retro_1795897086550.jpg',
+      img: resolveAssetUrl('/src/assets/images/tee_kayal_retro_1795897086550.jpg'),
       caption: 'കായൽ · Retro Kerala Archive',
       handle: '@tr1ld.shop.online',
     },
@@ -79,7 +80,7 @@ export const HomePage: React.FC = () => {
           initial={{ scale: 1.05, opacity: 0.92 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.05, ease: EDITORIAL_EASE }}
-          src="/src/assets/images/hero_beach_original_look_1796228537166.jpg"
+          src={resolveAssetUrl('/src/assets/images/hero_beach_original_look_1796228537166.jpg')}
           alt="TR1ILD Malayalam Streetwear Beach Campaign featuring മച്ചാനെ and എന്തുട്ടാ ഗെഡിയെ tees styled with baggy jeans"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-[50%_25%]"
@@ -235,7 +236,7 @@ export const HomePage: React.FC = () => {
                   }`}
                 >
                   <img
-                    src={col.image}
+                    src={resolveAssetUrl(col.image)}
                     alt={col.name}
                     referrerPolicy="no-referrer"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90"
@@ -456,7 +457,7 @@ export const HomePage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="group lg:col-span-6 overflow-hidden border border-[#1F0E06]/10 min-h-[340px]">
             <img
-              src="/src/assets/images/campaign_atelier_craft_1795894620065.jpg"
+              src={resolveAssetUrl('/src/assets/images/campaign_atelier_craft_1795894620065.jpg')}
               alt="TR1ILD 220 GSM Combed Cotton Atelier Craft"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { RevealSection } from '../components/MotionPrimitives';
+import { resolveAssetUrl } from '../constants/assets';
 
 export const CollectionsPage: React.FC = () => {
   const { collections, products, navigate } = useStore();
@@ -35,7 +36,7 @@ export const CollectionsPage: React.FC = () => {
                   }`}
                 >
                   <img
-                    src={col.image}
+                    src={resolveAssetUrl(col.image)}
                     alt={col.name}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

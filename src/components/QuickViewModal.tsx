@@ -4,6 +4,7 @@ import { ArrowRight, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import type { ProductColor, ProductFit, ProductSize } from '../types';
 import { COLOR_META } from '../constants/colors';
+import { resolveAssetUrl } from '../constants/assets';
 import { TeeMockup } from './TeeMockup';
 import { ThicknessMeter } from './ThicknessMeter';
 
@@ -52,7 +53,7 @@ export const QuickViewModal: React.FC = () => {
         <div className="aspect-square md:aspect-auto bg-[#F3EFE8] min-h-[320px] overflow-hidden">
           {!customName.trim() && color === (quickViewProduct.colors[0] || 'Black') ? (
             <img
-              src={quickViewProduct.photoUrl}
+              src={resolveAssetUrl(quickViewProduct.photoUrl)}
               alt={`${quickViewProduct.name} (${quickViewProduct.malayalamScript})`}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"

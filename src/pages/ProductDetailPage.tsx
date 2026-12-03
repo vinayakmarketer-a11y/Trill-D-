@@ -7,6 +7,12 @@ import { TeeMockup } from '../components/TeeMockup';
 import { ThicknessMeter } from '../components/ThicknessMeter';
 import { StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { COLOR_META } from '../constants/colors';
+import { resolveAssetUrl } from '../constants/assets';
+import {
+  buildFallbackInventory,
+  FALLBACK_PRODUCTS,
+  FALLBACK_REVIEWS,
+} from '../constants/catalogFallback';
 import type { InventoryItem, Product, ProductColor, ProductFit, ProductSize, Review } from '../types';
 
 interface ProductDetailPageProps {
@@ -51,22 +57,57 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug }) =>
   useEffect(() => {
     let active = true;
     setLoading(true);
+    const applyFallbackProduct = () => {
+      const found = FALLBACK_PRODUCTS.find((p) => p.slug === slug) || null;
+      if (found) {
+        setProduct(found);
+        setInventory(buildFallbackInventory(found));
+        setReviews(FALLBACK_REVIEWS.filter((r) => r.productId === found.id));
+        setRelated(
+          FALLBACK_PRODUCTS.filter((p) => p.id !== found.id)
+            .sort((a, b) => Number(b.collectionSlug === found.collectionSlug) - Number(a.collectionSlug === found.collectionSlug))
+            .slice(0, 4)
+        );
+        setColor(found.colors[0] || 'Black');
+        setSize(found.sizes.includes('L') ? 'L' : found.sizes[0] || 'M');
+        setFit(found.fits[0] || 'Oversized');
+        setActiveSlide('photo');
+      } else {
+        setProduct(null);
+      }
+    };
+
     fetch(`/api/products/${slug}`)
-      .then((res) => (res.ok ? res.json() : null))
+      .then(async (res) => {
+        const isJson = res.headers.get('content-type')?.includes('application/json');
+        if (res.ok && isJson) return res.json();
+        return null;
+      })
       .then((data) => {
         if (!active) return;
         if (data?.product) {
-          setProduct(data.product);
+          const normalizedProduct: Product = {
+            ...data.product,
+            photoUrl: resolveAssetUrl(data.product.photoUrl),
+          };
+          const normalizedRelated: Product[] = (data.related || []).map((p: Product) => ({
+            ...p,
+            photoUrl: resolveAssetUrl(p.photoUrl),
+          }));
+          setProduct(normalizedProduct);
           setInventory(data.inventory || []);
           setReviews(data.reviews || []);
-          setRelated(data.related || []);
-          setColor(data.product.colors[0] || 'Black');
-          setSize(data.product.sizes.includes('L') ? 'L' : data.product.sizes[0] || 'M');
-          setFit(data.product.fits[0] || 'Oversized');
+          setRelated(normalizedRelated);
+          setColor(normalizedProduct.colors[0] || 'Black');
+          setSize(normalizedProduct.sizes.includes('L') ? 'L' : normalizedProduct.sizes[0] || 'M');
+          setFit(normalizedProduct.fits[0] || 'Oversized');
           setActiveSlide('photo');
         } else {
-          setProduct(null);
+          applyFallbackProduct();
         }
+      })
+      .catch(() => {
+        if (active) applyFallbackProduct();
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -227,7 +268,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug }) =>
                 )}
                 {activeSlide === 'photo' && (
                   <img
-                    src={product.photoUrl}
+                    src={resolveAssetUrl(product.photoUrl)}
                     alt={`${product.name} editorial look`}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -235,7 +276,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug }) =>
                 )}
                 {activeSlide === 'fabric' && (
                   <img
-                    src="/src/assets/images/campaign_atelier_craft_1795894620065.jpg"
+                    src={resolveAssetUrl('/src/assets/images/campaign_atelier_craft_1795894620065.jpg')}
                     alt={`${product.gsm} GSM Combed Cotton Detail`}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { COLOR_META } from '../constants/colors';
+import { resolveAssetUrl } from '../constants/assets';
 import { TeeMockup } from './TeeMockup';
 
 export const CartDrawer: React.FC = () => {
@@ -112,7 +113,7 @@ export const CartDrawer: React.FC = () => {
                   item.color ===
                     (products.find((p) => p.id === item.productId)?.colors[0] || item.color) ? (
                     <img
-                      src={item.photoUrl}
+                      src={resolveAssetUrl(item.photoUrl)}
                       alt={item.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"

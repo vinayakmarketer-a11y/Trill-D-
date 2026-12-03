@@ -10,6 +10,13 @@ import type {
   Review,
   User,
 } from '../types';
+import { resolveAssetUrl } from '../constants/assets';
+import {
+  FALLBACK_BANNERS,
+  FALLBACK_COLLECTIONS,
+  FALLBACK_PRODUCTS,
+  FALLBACK_REVIEWS,
+} from '../constants/catalogFallback';
 
 export interface PaymentConfig {
   razorpayConfigured: boolean;
@@ -172,24 +179,43 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refreshStorefront = useCallback(async () => {
+    const applyFallback = () => {
+      setProducts(FALLBACK_PRODUCTS);
+      setCollections(FALLBACK_COLLECTIONS);
+      setBanners(FALLBACK_BANNERS);
+      setReviews(FALLBACK_REVIEWS);
+    };
+
     try {
       const [sfRes, payRes] = await Promise.all([
         fetch('/api/storefront'),
         fetch('/api/config/payments'),
       ]);
-      if (sfRes.ok) {
+      const sfIsJson = sfRes.headers.get('content-type')?.includes('application/json');
+      if (sfRes.ok && sfIsJson) {
         const data = await sfRes.json();
-        setProducts(data.products || []);
-        setCollections(data.collections || []);
-        setBanners(data.banners || []);
-        setReviews(data.reviews || []);
+        const normalizedProducts = (data.products || []).map((p: Product) => ({
+          ...p,
+          photoUrl: resolveAssetUrl(p.photoUrl),
+        }));
+        const normalizedCollections = (data.collections || []).map((c: CollectionInfo) => ({
+          ...c,
+          image: resolveAssetUrl(c.image),
+        }));
+        setProducts(normalizedProducts.length > 0 ? normalizedProducts : FALLBACK_PRODUCTS);
+        setCollections(normalizedCollections.length > 0 ? normalizedCollections : FALLBACK_COLLECTIONS);
+        setBanners((data.banners || []).length > 0 ? data.banners : FALLBACK_BANNERS);
+        setReviews((data.reviews || []).length > 0 ? data.reviews : FALLBACK_REVIEWS);
+      } else {
+        applyFallback();
       }
-      if (payRes.ok) {
+      const payIsJson = payRes.headers.get('content-type')?.includes('application/json');
+      if (payRes.ok && payIsJson) {
         const payData = await payRes.json();
         setPaymentConfig(payData);
       }
     } catch {
-      // Keep UI responsive even during brief server restarts
+      applyFallback();
     } finally {
       setLoadingStore(false);
     }

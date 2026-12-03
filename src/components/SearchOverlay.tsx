@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { resolveAssetUrl } from '../constants/assets';
 
 export const SearchOverlay: React.FC = () => {
   const { searchOpen, setSearchOpen, products, navigate } = useStore();
@@ -102,7 +103,7 @@ export const SearchOverlay: React.FC = () => {
                 >
                   <div className="w-16 h-16 shrink-0 border border-[#1F0E06]/10 overflow-hidden bg-[#F3EFE8]">
                     <img
-                      src={p.photoUrl}
+                      src={resolveAssetUrl(p.photoUrl)}
                       alt={p.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"

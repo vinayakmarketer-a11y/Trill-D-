@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, CreditCard, Minus, Package, Plus, Trash2, Tr
 import { useStore } from '../context/StoreContext';
 import { TeeMockup } from '../components/TeeMockup';
 import { COLOR_META } from '../constants/colors';
+import { resolveAssetUrl } from '../constants/assets';
 import type { Address, OrderRecord } from '../types';
 
 declare global {
@@ -58,7 +59,7 @@ export const CartPage: React.FC = () => {
                   item.color ===
                     (products.find((p) => p.id === item.productId)?.colors[0] || item.color) ? (
                     <img
-                      src={item.photoUrl}
+                      src={resolveAssetUrl(item.photoUrl)}
                       alt={item.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"

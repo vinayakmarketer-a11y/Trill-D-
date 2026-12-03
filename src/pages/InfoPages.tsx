@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { INSTAGRAM_URL, InstagramIcon, WHATSAPP_URL, WhatsAppIcon } from '../components/BrandIcons';
+import { resolveAssetUrl } from '../constants/assets';
 
 export const AboutPage: React.FC = () => {
   const { navigate } = useStore();
@@ -24,7 +25,7 @@ export const AboutPage: React.FC = () => {
       <section className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 overflow-hidden border border-[#1F0E06]/10">
           <img
-            src="/src/assets/images/campaign_atelier_craft_1795894620065.jpg"
+            src={resolveAssetUrl('/src/assets/images/campaign_atelier_craft_1795894620065.jpg')}
             alt="TR1ILD 220 GSM fabric and stitching craft"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"

@@ -4,6 +4,7 @@ import { Eye, Heart, Star } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import type { Product, ProductColor } from '../types';
 import { COLOR_META } from '../constants/colors';
+import { resolveAssetUrl } from '../constants/assets';
 import { TeeMockup } from './TeeMockup';
 import { ThicknessMeter } from './ThicknessMeter';
 
@@ -47,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           />
         ) : (
           <img
-            src={product.photoUrl}
+            src={resolveAssetUrl(product.photoUrl)}
             alt={`${product.name} (${product.malayalamScript}) in ${selectedColor}`}
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
